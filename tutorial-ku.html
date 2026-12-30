@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <title>Tutorial Ku</title>
+  <style>
+    :root { --navy:#172554; --blue:#2563eb; --sky:#eff6ff; --ink:#172033; --muted:#64748b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial, sans-serif; color:var(--ink); background:#f5f7fb; }
+    header { background:linear-gradient(135deg,#172554,#2563eb); color:white; padding:42px 20px 35px; text-align:center; }
+    header h1 { margin:0 0 9px; font-size:clamp(30px,7vw,46px); }
+    header p { margin:0; color:#dbeafe; }
+    main { width:min(940px,92%); margin:25px auto 55px; }
+    .intro { background:white; padding:18px 20px; border-radius:16px; box-shadow:0 5px 20px #0f172a0c; }
+    .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin:18px 0; }
+    input { flex:1; min-width:180px; padding:12px 14px; border:1px solid #cbd5e1; border-radius:11px; font-size:15px; }
+    button { border:0; border-radius:11px; padding:12px 16px; background:var(--blue); color:white; font-weight:bold; cursor:pointer; }
+    button:hover { filter:brightness(.93); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:15px; }
+    .card { background:white; border-radius:16px; padding:19px; box-shadow:0 5px 20px #0f172a0c; }
+    .emoji { font-size:35px; }
+    .card h2 { margin:9px 0 7px; font-size:20px; }
+    .card p { color:var(--muted); line-height:1.5; min-height:45px; }
+    .card button { width:100%; margin-top:8px; }
+    .tutorial { display:none; background:white; margin-top:18px; padding:22px; border-radius:16px; box-shadow:0 5px 20px #0f172a0c; }
+    .tutorial.active { display:block; }
+    .tutorial h2 { margin-top:0; }
+    .tutorial h3 { margin-bottom:8px; color:var(--navy); }
+    li { margin:8px 0; line-height:1.5; }
+    .back { background:#e2e8f0; color:#172033; margin-bottom:15px; }
+    .tip { background:var(--sky); border-left:4px solid var(--blue); padding:12px; border-radius:8px; line-height:1.5; }
+    a { color:var(--blue); font-weight:bold; }
+    footer { text-align:center; color:var(--muted); padding:22px; font-size:13px; }
+    .empty { display:none; color:var(--muted); padding:18px; text-align:center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 Tutorial Ku</h1>
+    <p>Kumpulan tutorial sederhana yang seru dan mudah diikuti!</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <strong>Selamat datang!</strong>
+      <p style="margin-bottom:0;color:#64748b">Pilih tutorial yang ingin kamu coba. Cari tutorial lewat kolom pencarian atau tekan tombol acak untuk ide mainan kertas.</p>
+    </section>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Cari tutorial..." aria-label="Cari tutorial">
+      <button onclick="randomPaper()">🎲 Acak mainan kertas</button>
+    </div>
+
+    <section class="grid" id="cards">
+      <article class="card" data-title="nasi goreng">
+        <div class="emoji">🍳</div>
+        <h2>Membuat Nasi Goreng</h2>
+        <p>Resep nasi goreng sederhana untuk makan di rumah.</p>
+        <button onclick="showTutorial('nasi')">Lihat tutorial</button>
+      </article>
+      <article class="card" data-title="mainan kertas origami pesawat perahu katak">
+        <div class="emoji">📄</div>
+        <h2>Membuat Mainan Kertas</h2>
+        <p>Pilih ide mainan kertas secara acak dan buat sendiri.</p>
+        <button onclick="showTutorial('kertas')">Lihat tutorial</button>
+      </article>
+      <article class="card" data-title="mie ayam mi ayam">
+        <div class="emoji">🍜</div>
+        <h2>Membuat Mie Ayam 🐔</h2>
+        <p>Mie dengan topping ayam gurih ala rumahan.</p>
+        <button onclick="showTutorial('mie')">Lihat tutorial</button>
+      </article>
+    </section>
+    <p class="empty" id="empty">Tutorial tidak ditemukan. Coba kata kunci lain.</p>
+
+    <section class="tutorial" id="nasi">
+      <button class="back" onclick="backToCards()">← Kembali</button>
+      <h2>🍳 Tutorial Membuat Nasi Goreng</h2>
+      <h3>Bahan-bahan</h3>
+      <ul><li>1 piring nasi putih</li><li>1 butir telur</li><li>2 siung bawang putih dan 2 siung bawang merah</li><li> kecap manis, garam, dan sedikit minyak</li><li>Daun bawang atau sayuran (opsional)</li></ul>
+      <h3>Langkah-langkah</h3>
+      <ol><li>Haluskan atau iris bawang putih dan bawang merah.</li><li>Panaskan sedikit minyak, lalu tumis bawang sampai harum.</li><li>Masukkan telur dan orak-arik sampai matang.</li><li>Masukkan nasi, kecap manis, dan garam. Aduk rata.</li><li>Tambahkan daun bawang atau sayuran jika suka, lalu masak sampai panas merata.</li><li>Sajikan selagi hangat.</li></ol>
+      <p class="tip">Tips: Gunakan nasi yang sudah dingin agar nasi goreng tidak terlalu lembek. Hati-hati saat memakai kompor dan minta bantuan orang dewasa jika diperlukan.</p>
+      <p>Video tambahan: <a href="https://vt.tiktok.com/ZStkFTHdp/" target="_blank" rel="noopener">Lihat tutorial nasi goreng di TikTok ↗</a></p>
+    </section>
+
+    <section class="tutorial" id="kertas">
+      <button class="back" onclick="backToCards()">← Kembali</button>
+      <h2>📄 Membuat Mainan Kertas</h2>
+      <p>Tekan tombol di bawah untuk mendapatkan ide mainan kertas secara acak.</p>
+      <button onclick="randomPaper()">🎲 Acak ide mainan</button>
+      <div id="paperIdea" class="tip" style="margin-top:15px">Ide mainan akan muncul di sini.</div>
+      <h3>Bahan umum</h3>
+      <ul><li>Kertas bekas atau kertas origami</li><li>Pensil dan penggaris</li><li>Gunting (gunakan dengan hati-hati)</li><li>Spidol atau pensil warna untuk menghias</li></ul>
+    </section>
+
+    <section class="tutorial" id="mie">
+      <button class="back" onclick="backToCards()">← Kembali</button>
+      <h2>🍜 Tutorial Membuat Mie Ayam 🐔</h2>
+      <h3>Bahan-bahan</h3>
+      <ul><li>1 porsi mie telur</li><li>100 gram daging ayam, potong kecil</li><li>2 siung bawang putih dan 2 siung bawang merah</li><li>1 sdm kecap manis, sedikit kecap asin, garam, dan merica</li><li>Sawi hijau, daun bawang, dan bawang goreng</li><li>Minyak untuk menumis serta air/kaldu secukupnya</li></ul>
+      <h3>Langkah-langkah</h3>
+      <ol><li>Rebus mie sampai matang, lalu tiriskan.</li><li>Tumis bawang putih dan bawang merah sampai harum.</li><li>Masukkan potongan ayam, aduk sampai berubah warna dan matang.</li><li>Tambahkan kecap manis, kecap asin, garam, merica, dan sedikit air. Masak sampai ayam matang sempurna dan bumbunya meresap.</li><li>Rebus sawi sebentar.</li><li>Taruh mie di mangkuk, tambahkan sedikit minyak dan kecap asin, lalu aduk.</li><li>Tambahkan ayam, sawi, daun bawang, dan bawang goreng. Sajikan.</li></ol>
+      <p class="tip">Tips: Pastikan ayam matang sempurna sebelum dimakan. Hati-hati dengan air rebusan dan minyak panas.</p>
+    </section>
+  </main>
+  <footer>© 2026 Tutorial Ku • Belajar hal baru, mulai dari rumah ✨</footer>
+
+  <script>
+    const paperIdeas = [
+      {name:"Pesawat kertas", steps:"Lipat kertas menjadi dua memanjang. Buka, lipat dua sudut atas ke garis tengah, lalu lipat sisi menjadi sayap. Lempar perlahan di tempat lapang."},
+      {name:"Perahu kertas", steps:"Lipat kertas menjadi dua, bentuk dua sudut atas ke tengah, lipat bagian bawah ke atas pada kedua sisi, lalu buka dan bentuk menjadi perahu."},
+      {name:"Katak lompat", steps:"Gunakan kertas persegi. Buat lipatan dasar origami katak, bentuk kaki belakang, lalu tekan bagian belakangnya agar katak melompat."},
+      {name:"Kipas kertas", steps:"Lipat kertas bolak-balik seperti akordeon. Lipat bagian bawah, rekatkan, lalu buka bagian atas seperti kipas."},
+      {name:"Kincir angin kertas", steps:"Gambar diagonal dari tiap sudut kertas persegi menuju tengah, gunting hampir sampai pusat, lalu lipat satu sisi tiap sudut ke tengah dan sematkan dengan bantuan orang dewasa."}
+    ];
+    function showTutorial(id) {
+      document.getElementById('cards').style.display = 'none';
+      document.getElementById('search').parentElement.style.display = 'none';
+      document.querySelector('.intro').style.display = 'none';
+      document.getElementById('empty').style.display = 'none';
+      document.querySelectorAll('.tutorial').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    function backToCards() {
+      document.querySelectorAll('.tutorial').forEach(el => el.classList.remove('active'));
+      document.getElementById('cards').style.display = 'grid';
+      document.getElementById('search').parentElement.style.display = 'flex';
+      document.querySelector('.intro').style.display = 'block';
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    function randomPaper() {
+      const idea = paperIdeas[Math.floor(Math.random() * paperIdeas.length)];
+      showTutorial('kertas');
+      document.getElementById('paperIdea').innerHTML = '<strong>🎲 ' + idea.name + '</strong><br>' + idea.steps;
+    }
+    document.getElementById('search').addEventListener('input', function() {
+      const q = this.value.toLowerCase().trim();
+      let count = 0;
+      document.querySelectorAll('.card').forEach(card => {
+        const match = (card.dataset.title + ' ' + card.innerText).toLowerCase().includes(q);
+        card.style.display = match ? '' : 'none';
+        if (match) count++;
+      });
+      document.getElementById('empty').style.display = count ? 'none' : 'block';
+    });
+  </script>
+</body>
+</html>
